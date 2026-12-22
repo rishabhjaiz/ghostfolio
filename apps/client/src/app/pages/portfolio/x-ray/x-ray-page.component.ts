@@ -16,7 +16,8 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  DestroyRef
+  DestroyRef,
+  OnInit
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IonIcon } from '@ionic/angular/standalone';
@@ -40,7 +41,7 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
   styleUrl: './x-ray-page.component.scss',
   templateUrl: './x-ray-page.component.html'
 })
-export class GfXRayPageComponent {
+export class GfXRayPageComponent implements OnInit {
   public categories: {
     key: string;
     name: string;
