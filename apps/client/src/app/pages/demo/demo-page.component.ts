@@ -3,7 +3,7 @@ import { InfoItem } from '@ghostfolio/common/interfaces';
 import { NotificationService } from '@ghostfolio/ui/notifications';
 import { DataService } from '@ghostfolio/ui/services';
 
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -12,7 +12,7 @@ import { Router } from '@angular/router';
   selector: 'gf-demo-page',
   templateUrl: './demo-page.html'
 })
-export class GfDemoPageComponent {
+export class GfDemoPageComponent implements OnInit {
   public info: InfoItem;
 
   public constructor(
