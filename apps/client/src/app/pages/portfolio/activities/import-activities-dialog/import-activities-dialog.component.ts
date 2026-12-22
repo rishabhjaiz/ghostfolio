@@ -41,6 +41,7 @@ import {
   Component,
   DestroyRef,
   inject,
+  OnInit,
   signal
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -109,7 +110,7 @@ import {
   styleUrls: ['./import-activities-dialog.scss'],
   templateUrl: 'import-activities-dialog.html'
 })
-export class GfImportActivitiesDialogComponent {
+export class GfImportActivitiesDialogComponent implements OnInit {
   private static readonly FILE_FORMAT_CSV: FileFormat = {
     extensions: ['csv'],
     name: 'CSV',

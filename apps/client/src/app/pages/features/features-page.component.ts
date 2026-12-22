@@ -9,7 +9,8 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  DestroyRef
+  DestroyRef,
+  OnInit
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
@@ -29,7 +30,7 @@ import { RouterModule } from '@angular/router';
   styleUrls: ['./features-page.scss'],
   templateUrl: './features-page.html'
 })
-export class GfFeaturesPageComponent {
+export class GfFeaturesPageComponent implements OnInit {
   public hasPermissionForSubscription: boolean;
   public hasPermissionToCreateUser: boolean;
   public info: InfoItem;
