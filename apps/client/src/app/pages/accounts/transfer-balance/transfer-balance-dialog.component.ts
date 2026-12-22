@@ -7,6 +7,7 @@ import {
   Component,
   computed,
   inject,
+  OnInit,
   signal
 } from '@angular/core';
 import {
@@ -44,7 +45,7 @@ import {
   styleUrls: ['./transfer-balance-dialog.scss'],
   templateUrl: 'transfer-balance-dialog.html'
 })
-export class GfTransferBalanceDialogComponent {
+export class GfTransferBalanceDialogComponent implements OnInit {
   protected readonly accounts: AccountWithPlatform[] =
     inject<TransferBalanceDialogParams>(MAT_DIALOG_DATA).accounts;
 
