@@ -1,12 +1,14 @@
 import { ExchangeRateDataService } from '@ghostfolio/api/services/exchange-rate-data/exchange-rate-data.service';
 
-import { Controller } from '@nestjs/common';
+import { Controller, OnModuleInit } from '@nestjs/common';
 
 @Controller()
-export class AppController {
+export class AppController implements OnModuleInit {
   public constructor(
     private readonly exchangeRateDataService: ExchangeRateDataService
-  ) {
+  ) {}
+
+  public onModuleInit() {
     this.initialize();
   }
 
