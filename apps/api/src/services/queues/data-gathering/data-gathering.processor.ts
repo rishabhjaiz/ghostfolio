@@ -39,7 +39,7 @@ export class DataGatheringProcessor {
   ) {}
 
   @Process({
-    concurrency: parseInt(
+    concurrency: Number.parseInt(
       process.env.PROCESSOR_GATHER_ASSET_PROFILE_CONCURRENCY ??
         DEFAULT_PROCESSOR_GATHER_ASSET_PROFILE_CONCURRENCY.toString(),
       10
@@ -85,7 +85,7 @@ export class DataGatheringProcessor {
   }
 
   @Process({
-    concurrency: parseInt(
+    concurrency: Number.parseInt(
       process.env.PROCESSOR_GATHER_HISTORICAL_MARKET_DATA_CONCURRENCY ??
         DEFAULT_PROCESSOR_GATHER_HISTORICAL_MARKET_DATA_CONCURRENCY.toString(),
       10

@@ -27,7 +27,7 @@ import { format, subDays } from 'date-fns';
 
 import { BetterStackUptimeSlaResponse } from './interfaces/interfaces';
 
-const GATHER_STATISTICS_CONCURRENCY = parseInt(
+const GATHER_STATISTICS_CONCURRENCY = Number.parseInt(
   process.env.PROCESSOR_GATHER_STATISTICS_CONCURRENCY ??
     DEFAULT_PROCESSOR_GATHER_STATISTICS_CONCURRENCY.toString(),
   10

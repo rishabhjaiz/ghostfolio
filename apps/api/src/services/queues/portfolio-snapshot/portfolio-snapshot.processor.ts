@@ -32,7 +32,7 @@ export class PortfolioSnapshotProcessor {
   ) {}
 
   @Process({
-    concurrency: parseInt(
+    concurrency: Number.parseInt(
       process.env.PROCESSOR_PORTFOLIO_SNAPSHOT_COMPUTATION_CONCURRENCY ??
         DEFAULT_PROCESSOR_PORTFOLIO_SNAPSHOT_COMPUTATION_CONCURRENCY.toString(),
       10

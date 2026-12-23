@@ -165,7 +165,7 @@ export class GfPortfolioSummaryComponent implements OnChanges {
   protected onEditEmergencyFund() {
     this.notificationService.prompt({
       confirmFn: (value) => {
-        const emergencyFund = parseFloat(value.trim()) || 0;
+        const emergencyFund = Number.parseFloat(value.trim()) || 0;
 
         this.emergencyFundChanged.emit(emergencyFund);
       },
