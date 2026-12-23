@@ -37,7 +37,7 @@ export function getMcpAuthorizationServerMetadata(
  * the metadata have to be identical to the URL which the client uses.
  */
 export function getMcpOAuthBaseUrl(configurationService: ConfigurationService) {
-  return configurationService.get('ROOT_URL').replace(/\/+$/, '');
+  return configurationService.get('ROOT_URL').replace(/(?<!\/)\/+$/, '');
 }
 
 /**

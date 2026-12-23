@@ -8,7 +8,7 @@ import { join } from 'node:path';
 @Injectable()
 export class I18nService implements OnModuleInit {
   private static readonly TRANSLATION_TAGGED_MESSAGE_REGEX =
-    /:.*@@(?<id>[a-zA-Z0-9.]+):(?<message>.+)/;
+    /^[^:\n\r\u2028\u2029]*:.*@@(?<id>[a-zA-Z0-9.]+):(?<message>.+)/m;
 
   private readonly logger = new Logger(I18nService.name);
 
@@ -36,7 +36,7 @@ export class I18nService implements OnModuleInit {
           }) || match.groups.message
         : link;
 
-      return segment.replace(/^\/+|\/+$/g, '');
+      return segment.replace(/^\/+|(?<!\/)\/+$/g, '');
     });
   }
 
