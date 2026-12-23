@@ -116,7 +116,9 @@
             user?.settings?.isExperimentalFeatures
           ) {
             <select
+              aria-label="Safe withdrawal rate"
               class="border-0 cursor-pointer d-inline-block fw-bold safe-withdrawal-rate-select"
+              i18n-aria-label
               [formControl]="safeWithdrawalRateControl"
             >
               @for (rate of safeWithdrawalRateOptions; track rate) {
