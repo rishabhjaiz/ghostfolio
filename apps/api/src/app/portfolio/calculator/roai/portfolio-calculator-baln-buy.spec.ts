@@ -50,7 +50,7 @@ describe('PortfolioCalculator', () => {
   });
 
   describe('get current positions', () => {
-    it.only('with BALN.SW buy', async () => {
+    it('with BALN.SW buy', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2021-12-18').getTime());
@@ -168,7 +168,7 @@ describe('PortfolioCalculator', () => {
       ]);
     });
 
-    it.only('with BALN.SW buy (with unit price lower than closing price)', async () => {
+    it('with BALN.SW buy (with unit price lower than closing price)', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2021-12-18').getTime());
@@ -195,7 +195,7 @@ describe('PortfolioCalculator', () => {
       expect(snapshotOnBuyDate?.netPerformanceWithCurrencyEffect).toEqual(1.65); // 2 * (136.6 - 135.0) - 1.55 = 1.65
     });
 
-    it.only('with BALN.SW buy (with unit price lower than closing price), calculated on buy date', async () => {
+    it('with BALN.SW buy (with unit price lower than closing price), calculated on buy date', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2021-11-30').getTime());
@@ -222,7 +222,7 @@ describe('PortfolioCalculator', () => {
       expect(snapshotOnBuyDate?.netPerformanceWithCurrencyEffect).toEqual(1.65); // 2 * (136.6 - 135.0) - 1.55 = 1.65
     });
 
-    it.only('with BALN.SW buy (on a date without historical market data)', async () => {
+    it('with BALN.SW buy (on a date without historical market data)', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2021-12-18').getTime());
