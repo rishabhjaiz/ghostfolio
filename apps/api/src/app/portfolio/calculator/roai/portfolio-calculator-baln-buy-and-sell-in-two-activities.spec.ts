@@ -52,7 +52,7 @@ describe('PortfolioCalculator', () => {
   });
 
   describe('get current positions', () => {
-    it.only('with BALN.SW buy and sell in two activities', async () => {
+    it('with BALN.SW buy and sell in two activities', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2021-12-18').getTime());
