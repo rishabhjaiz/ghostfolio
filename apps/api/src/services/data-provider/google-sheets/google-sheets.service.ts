@@ -80,7 +80,7 @@ export class GoogleSheetsService implements DataProviderInterface {
         })
         .forEach((row) => {
           const date = parseDate(row._rawData[0]);
-          const close = parseFloat(row._rawData[1]);
+          const close = Number.parseFloat(row._rawData[1]);
 
           if (date) {
             historicalData[format(date, DATE_FORMAT)] = { marketPrice: close };
@@ -129,7 +129,7 @@ export class GoogleSheetsService implements DataProviderInterface {
       const rows = await sheet.getRows();
 
       for (const row of rows) {
-        const marketPrice = parseFloat(row['marketPrice']);
+        const marketPrice = Number.parseFloat(row['marketPrice']);
         const symbol = row['symbol'];
 
         if (symbols.includes(symbol)) {

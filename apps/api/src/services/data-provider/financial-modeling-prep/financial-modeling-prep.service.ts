@@ -185,7 +185,7 @@ export class FinancialModelingPrepService
                   dataSource: this.getName(),
                   name: countryName
                 }),
-                weight: parseFloat(`${weightPercentage}`) / 100
+                weight: Number.parseFloat(`${weightPercentage}`) / 100
               };
             })
             .filter(({ code }) => {
