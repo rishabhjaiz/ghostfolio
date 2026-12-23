@@ -62,7 +62,7 @@ describe('PortfolioCalculator', () => {
   });
 
   describe('get current positions', () => {
-    it.only('with BTCUSD buy (in EUR)', async () => {
+    it('with BTCUSD buy (in EUR)', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2022-01-14').getTime());

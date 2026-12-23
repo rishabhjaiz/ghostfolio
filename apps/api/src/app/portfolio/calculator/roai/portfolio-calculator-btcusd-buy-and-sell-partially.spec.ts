@@ -70,7 +70,7 @@ describe('PortfolioCalculator', () => {
   });
 
   describe('get current positions', () => {
-    it.only('with BTCUSD buy and sell partially', async () => {
+    it('with BTCUSD buy and sell partially', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2018-01-01').getTime());
@@ -280,7 +280,7 @@ describe('PortfolioCalculator', () => {
       expect(chart[0].date).toBe('2016-12-31');
     });
 
-    it.only('with BTCUSD buy and sell partially and fewer chart items', async () => {
+    it('with BTCUSD buy and sell partially and fewer chart items', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2018-01-01').getTime());
