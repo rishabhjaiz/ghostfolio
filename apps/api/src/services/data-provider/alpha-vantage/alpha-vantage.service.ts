@@ -88,7 +88,7 @@ export class AlphaVantageService
 
       for (const [key, timeSeries] of Object.entries(
         historicalData['Time Series (Digital Currency Daily)']
-      ).sort()) {
+      ).sort(([dateA], [dateB]) => dateA.localeCompare(dateB))) {
         if (
           isAfter(from, parse(key, DATE_FORMAT, new Date())) &&
           isBefore(to, parse(key, DATE_FORMAT, new Date()))
