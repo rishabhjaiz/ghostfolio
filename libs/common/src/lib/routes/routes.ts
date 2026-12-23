@@ -5,7 +5,9 @@ import { InternalRoute } from './interfaces/internal-route.interface';
 import { PublicRoute } from './interfaces/public-route.interface';
 
 if (typeof window !== 'undefined') {
-  import('@angular/localize');
+  import('@angular/localize').catch((error) => {
+    console.error('Failed to load @angular/localize:', error);
+  });
 } else {
   (global as any).$localize = (
     messageParts: TemplateStringsArray,
