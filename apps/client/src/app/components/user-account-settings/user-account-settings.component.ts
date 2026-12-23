@@ -233,7 +233,9 @@ export class GfUserAccountSettingsComponent implements OnInit {
             this.locales.push(this.user.settings.locale);
           }
 
-          this.locales = Array.from(new Set(this.locales)).sort();
+          this.locales = Array.from(new Set(this.locales)).sort((a, b) =>
+            a.localeCompare(b)
+          );
 
           this.isLoading = false;
 
