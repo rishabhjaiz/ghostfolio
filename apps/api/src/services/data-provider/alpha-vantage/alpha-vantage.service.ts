@@ -94,7 +94,7 @@ export class AlphaVantageService
           isBefore(to, parse(key, DATE_FORMAT, new Date()))
         ) {
           response[key] = {
-            marketPrice: parseFloat(timeSeries['4a. close (USD)'])
+            marketPrice: Number.parseFloat(timeSeries['4a. close (USD)'])
           };
         }
       }

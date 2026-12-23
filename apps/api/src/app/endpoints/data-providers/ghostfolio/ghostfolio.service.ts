@@ -452,7 +452,7 @@ export class GhostfolioService {
   }
 
   private async getMaxDailyRequests() {
-    return parseInt(
+    return Number.parseInt(
       (await this.propertyService.getByKey<string>(
         PROPERTY_DATA_SOURCES_GHOSTFOLIO_DATA_PROVIDER_MAX_REQUESTS
       )) || '0',

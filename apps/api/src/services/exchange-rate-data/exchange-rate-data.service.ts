@@ -113,8 +113,12 @@ export class ExchangeRateDataService {
 
         // Check if the exchange rate for the current date is missing
         if (
-          isNaN(
-            exchangeRatesByCurrency[`${currency}${targetCurrency}`][dateString]
+          Number.isNaN(
+            Number(
+              exchangeRatesByCurrency[`${currency}${targetCurrency}`][
+                dateString
+              ]
+            )
           )
         ) {
           // If missing, fill with the previous exchange rate
@@ -372,7 +376,7 @@ export class ExchangeRateDataService {
       }
     }
 
-    if (isNumber(factor) && !isNaN(factor)) {
+    if (isNumber(factor) && !Number.isNaN(factor)) {
       return factor * aValue;
     }
 
@@ -405,7 +409,7 @@ export class ExchangeRateDataService {
       factor = factor1 * factor2;
     }
 
-    return isNumber(factor) && !isNaN(factor) ? factor : undefined;
+    return isNumber(factor) && !Number.isNaN(factor) ? factor : undefined;
   }
 
   private async getExchangeRates({
@@ -524,7 +528,7 @@ export class ExchangeRateDataService {
               marketPriceBaseCurrencyFromCurrency[format(date, DATE_FORMAT)]) *
             marketPriceBaseCurrencyToCurrency[format(date, DATE_FORMAT)];
 
-          if (isNaN(factor)) {
+          if (Number.isNaN(factor)) {
             throw new Error('Exchange rate is not a number');
           } else {
             factors[format(date, DATE_FORMAT)] = factor;
