@@ -35,7 +35,7 @@ import { PortfolioSnapshotProcessor } from './portfolio-snapshot.processor';
     BullModule.registerQueue({
       name: PORTFOLIO_SNAPSHOT_COMPUTATION_QUEUE,
       settings: {
-        lockDuration: parseInt(
+        lockDuration: Number.parseInt(
           process.env.PROCESSOR_PORTFOLIO_SNAPSHOT_COMPUTATION_TIMEOUT ??
             DEFAULT_PROCESSOR_PORTFOLIO_SNAPSHOT_COMPUTATION_TIMEOUT.toString(),
           10
