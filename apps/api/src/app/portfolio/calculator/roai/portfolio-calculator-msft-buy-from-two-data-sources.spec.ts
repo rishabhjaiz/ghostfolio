@@ -64,7 +64,7 @@ describe('PortfolioCalculator', () => {
   });
 
   describe('get current positions', () => {
-    it.only('with MSFT buy from two data sources', async () => {
+    it('with MSFT buy from two data sources', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2023-07-10').getTime());

@@ -50,7 +50,7 @@ describe('PortfolioCalculator', () => {
   });
 
   describe('get current positions', () => {
-    it.only('with NOVN.SW buy and sell partially', async () => {
+    it('with NOVN.SW buy and sell partially', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2022-04-11').getTime());
