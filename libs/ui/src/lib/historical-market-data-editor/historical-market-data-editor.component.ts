@@ -181,7 +181,9 @@ export class GfHistoricalMarketDataEditorComponent
     }
 
     // Fill up missing months
-    const dates = Object.keys(this.marketDataByMonth).sort();
+    const dates = Object.keys(this.marketDataByMonth).sort((a, b) =>
+      a.localeCompare(b)
+    );
     const startDateString = dates[0];
     const endDateString = dates.at(-1);
 
