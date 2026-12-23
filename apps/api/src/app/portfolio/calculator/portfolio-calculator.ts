@@ -864,7 +864,7 @@ export abstract class PortfolioCalculator {
       .filter((date) => {
         return !!marketSymbolMap[date][assetProfileIdentifier];
       })
-      .sort();
+      .sort((a, b) => a.localeCompare(b));
 
     let indexOfMarketPriceDate = 0;
 
