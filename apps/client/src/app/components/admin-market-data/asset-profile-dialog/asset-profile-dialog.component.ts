@@ -905,7 +905,7 @@ export class GfAssetProfileDialogComponent implements OnInit {
 
   protected onTriggerSubmitAssetProfileForm() {
     if (this.assetProfileForm.valid) {
-      this.onSubmitAssetProfileForm();
+      void this.onSubmitAssetProfileForm();
     }
   }
 
