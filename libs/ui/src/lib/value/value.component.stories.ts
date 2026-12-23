@@ -82,7 +82,7 @@ export const PerformancePositive: Story = {
     colorizeSign: true,
     isPercent: true,
     locale: 'en-US',
-    value: 0.0136810853673890378
+    value: 0.013681085367389038
   },
   name: 'Performance (positive)'
 };
@@ -92,7 +92,7 @@ export const PerformanceNegative: Story = {
     colorizeSign: true,
     isPercent: true,
     locale: 'en-US',
-    value: -0.0136810853673890378
+    value: -0.013681085367389038
   },
   name: 'Performance (negative)'
 };
@@ -111,7 +111,7 @@ export const Precision: Story = {
   args: {
     locale: 'en-US',
     precision: 3,
-    value: 7.2534802394809285309
+    value: 7.253480239480928
   }
 };
 
