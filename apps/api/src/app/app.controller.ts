@@ -9,7 +9,7 @@ export class AppController implements OnModuleInit {
   ) {}
 
   public onModuleInit() {
-    this.initialize();
+    void this.initialize();
   }
 
   private async initialize() {
