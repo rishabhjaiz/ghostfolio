@@ -250,7 +250,7 @@ export class GfHistoricalMarketDataEditorComponent
     dialogRef
       .afterClosed()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(({ withRefresh } = { withRefresh: false }) => {
+      .subscribe(({ withRefresh = false }: { withRefresh?: boolean } = {}) => {
         this.marketDataChanged.emit(withRefresh);
       });
   }

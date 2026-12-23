@@ -605,15 +605,13 @@ export class UserService {
     });
   }
 
-  public async createUser(
-    {
-      data,
-      languageCode
-    }: {
-      data: Prisma.UserCreateInput;
-      languageCode?: string;
-    } = { data: {} }
-  ): Promise<User> {
+  public async createUser({
+    data = {},
+    languageCode
+  }: {
+    data?: Prisma.UserCreateInput;
+    languageCode?: string;
+  } = {}): Promise<User> {
     data.provider ??= 'ANONYMOUS';
 
     if (!data.role) {
