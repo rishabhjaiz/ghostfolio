@@ -326,17 +326,15 @@ export class GfAdminMarketDataComponent implements AfterViewInit, OnInit {
     );
   }
 
-  private loadData(
-    {
-      pageIndex,
-      sortColumn,
-      sortDirection
-    }: {
-      pageIndex: number;
-      sortColumn?: string;
-      sortDirection?: SortDirection;
-    } = { pageIndex: 0 }
-  ) {
+  private loadData({
+    pageIndex = 0,
+    sortColumn,
+    sortDirection
+  }: {
+    pageIndex?: number;
+    sortColumn?: string;
+    sortDirection?: SortDirection;
+  } = {}) {
     this.isLoading = true;
 
     this.pageSize =

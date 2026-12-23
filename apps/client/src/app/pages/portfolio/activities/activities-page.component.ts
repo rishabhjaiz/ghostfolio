@@ -235,7 +235,7 @@ export class GfActivitiesPageComponent implements OnInit {
     dialogRef
       .afterClosed()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(({ withRefresh } = { withRefresh: false }) => {
+      .subscribe(({ withRefresh = false }: { withRefresh?: boolean } = {}) => {
         if (withRefresh) {
           this.userService
             .get(true)
@@ -268,7 +268,7 @@ export class GfActivitiesPageComponent implements OnInit {
     dialogRef
       .afterClosed()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(({ withRefresh } = { withRefresh: false }) => {
+      .subscribe(({ withRefresh = false }: { withRefresh?: boolean } = {}) => {
         if (withRefresh) {
           this.userService
             .get(true)
