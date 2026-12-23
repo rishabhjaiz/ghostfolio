@@ -17,7 +17,9 @@
       <td *matFooterCellDef class="px-2" mat-footer-cell>
         <mat-form-field appearance="outline" class="py-1 without-hint">
           <input
+            aria-label="Date"
             formControlName="date"
+            i18n-aria-label
             matInput
             [matDatepicker]="date"
             [max]="maxDate"
@@ -51,7 +53,13 @@
       <td *matFooterCellDef class="px-2" mat-footer-cell>
         <div class="d-flex justify-content-end">
           <mat-form-field appearance="outline" class="without-hint">
-            <input formControlName="balance" matInput type="number" />
+            <input
+              aria-label="Cash Balance"
+              formControlName="balance"
+              i18n-aria-label
+              matInput
+              type="number"
+            />
             <div class="ms-2" matTextSuffix>
               {{ accountCurrency() }}
             </div>

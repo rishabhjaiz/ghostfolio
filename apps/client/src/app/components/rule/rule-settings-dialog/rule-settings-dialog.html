@@ -42,8 +42,18 @@
               [min]="threshold.min"
               [step]="threshold.step"
             >
-              <input formControlName="thresholdMin" matSliderStartThumb />
-              <input formControlName="thresholdMax" matSliderEndThumb />
+              <input
+                aria-label="Threshold Min"
+                formControlName="thresholdMin"
+                i18n-aria-label
+                matSliderStartThumb
+              />
+              <input
+                aria-label="Threshold Max"
+                formControlName="thresholdMax"
+                i18n-aria-label
+                matSliderEndThumb
+              />
             </mat-slider>
             <gf-value
               [isPercent]="threshold.unit === '%'"
@@ -82,7 +92,12 @@
               [min]="threshold.min"
               [step]="threshold.step"
             >
-              <input formControlName="thresholdMin" matSliderThumb />
+              <input
+                aria-label="Threshold Min"
+                formControlName="thresholdMin"
+                i18n-aria-label
+                matSliderThumb
+              />
             </mat-slider>
             <gf-value
               [isPercent]="threshold.unit === '%'"
@@ -120,7 +135,12 @@
               [min]="threshold.min"
               [step]="threshold.step"
             >
-              <input formControlName="thresholdMax" matSliderThumb />
+              <input
+                aria-label="Threshold Max"
+                formControlName="thresholdMax"
+                i18n-aria-label
+                matSliderThumb
+              />
             </mat-slider>
             <gf-value
               [isPercent]="threshold.unit === '%'"
