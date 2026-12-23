@@ -51,7 +51,7 @@ describe('PortfolioCalculator (ROI)', () => {
   });
 
   describe('get current positions', () => {
-    it.only('with MSFT buy', async () => {
+    it('with MSFT buy', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2023-07-10').getTime());
