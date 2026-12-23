@@ -36,6 +36,7 @@ import {
   Delete,
   Get,
   HttpException,
+  Logger,
   Param,
   Post,
   Put,
@@ -52,6 +53,8 @@ import { GetActivitiesDto } from './get-activities.dto';
 
 @Controller('activities')
 export class ActivitiesController {
+  private readonly logger = new Logger(ActivitiesController.name);
+
   public constructor(
     private readonly activitiesService: ActivitiesService,
     private readonly apiService: ApiService,
@@ -285,16 +288,23 @@ export class ActivitiesController {
     ) {
       // Gather symbol data in the background, if the asset profile supports
       // data gathering and the date is not in the future
-      this.dataGatheringService.gatherSymbols({
-        dataGatheringItems: [
-          {
-            dataSource: activity.SymbolProfile.dataSource,
-            date: activity.date,
-            symbol: activity.SymbolProfile.symbol
-          }
-        ],
-        priority: DATA_GATHERING_QUEUE_PRIORITY_HIGH
-      });
+      this.dataGatheringService
+        .gatherSymbols({
+          dataGatheringItems: [
+            {
+              dataSource: activity.SymbolProfile.dataSource,
+              date: activity.date,
+              symbol: activity.SymbolProfile.symbol
+            }
+          ],
+          priority: DATA_GATHERING_QUEUE_PRIORITY_HIGH
+        })
+        .catch((error) => {
+          this.logger.error(
+            `Could not gather the symbol data of the asset profile ${getAssetProfileIdentifier({ dataSource: activity.SymbolProfile.dataSource, symbol: activity.SymbolProfile.symbol })}`,
+            error.stack
+          );
+        });
     }
 
     const [assetProfile] = await this.symbolProfileService.getSymbolProfiles([
