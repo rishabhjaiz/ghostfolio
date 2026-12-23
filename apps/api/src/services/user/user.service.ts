@@ -583,7 +583,18 @@ export class UserService {
         .localeCompare((b.name ?? '').toLowerCase());
     });
 
-    user.permissions = currentPermissions.sort();
+    // Sort by code units (not by locale) to keep uppercase before lowercase
+    user.permissions = currentPermissions.sort((a, b) => {
+      if (a < b) {
+        return -1;
+      }
+
+      if (a > b) {
+        return 1;
+      }
+
+      return 0;
+    });
 
     return user;
   }
