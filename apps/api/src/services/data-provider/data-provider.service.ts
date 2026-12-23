@@ -455,10 +455,10 @@ export class DataProviderService implements OnModuleInit {
         return r;
       }, {});
     } catch (error) {
-      this.logger.error(error.message);
-    } finally {
-      return response;
+      this.logger.error(error?.message);
     }
+
+    return response;
   }
 
   public async getHistoricalRaw({
