@@ -98,6 +98,8 @@ export class BenchmarkService {
           if (isPast(new Date(expiration))) {
             this.calculateAndCacheBenchmarks({
               enableSharing
+            }).catch((error) => {
+              this.logger.error('Benchmark refresh failed', error.stack);
             });
           }
 
