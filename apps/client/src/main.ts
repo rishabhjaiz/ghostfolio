@@ -127,4 +127,4 @@ import { environment } from './environments/environment';
       }
     ]
   });
-})();
+})().catch((error) => console.error(error));
