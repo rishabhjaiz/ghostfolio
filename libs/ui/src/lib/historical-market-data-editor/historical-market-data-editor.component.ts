@@ -164,7 +164,7 @@ export class GfHistoricalMarketDataEditorComponent
     this.marketDataByMonth = {};
 
     for (const marketDataItem of marketDataItems) {
-      const currentDay = parseInt(format(marketDataItem.date, 'd'), 10);
+      const currentDay = Number.parseInt(format(marketDataItem.date, 'd'), 10);
       const key = format(marketDataItem.date, 'yyyy-MM');
 
       if (!this.marketDataByMonth[key]) {

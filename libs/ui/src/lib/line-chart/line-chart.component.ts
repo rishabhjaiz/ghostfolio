@@ -295,7 +295,7 @@ export class GfLineChartComponent
       },
       duration: delayBetweenPoints,
       easing: 'linear',
-      from: NaN,
+      from: Number.NaN,
       type: 'number'
     };
   }

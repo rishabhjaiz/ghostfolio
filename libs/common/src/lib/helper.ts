@@ -601,9 +601,9 @@ export function getUtc(aDateString: string) {
 
   return new Date(
     Date.UTC(
-      parseInt(yearString, 10),
-      parseInt(monthString, 10) - 1,
-      parseInt(dayString, 10)
+      Number.parseInt(yearString, 10),
+      Number.parseInt(monthString, 10) - 1,
+      Number.parseInt(dayString, 10)
     )
   );
 }
