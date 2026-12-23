@@ -78,7 +78,9 @@ export class AdminController {
   @Post('gather')
   @UseGuards(AuthGuard('jwt'), HasPermissionGuard)
   public async gatherRecentMarketData(): Promise<void> {
-    this.dataGatheringService.gatherRecentMarketData();
+    this.dataGatheringService.gatherRecentMarketData().catch((error) => {
+      this.logger.error('Could not gather recent market data', error.stack);
+    });
   }
 
   @HasPermission(permissions.accessAdminControl)
@@ -105,7 +107,9 @@ export class AdminController {
       })
     );
 
-    this.dataGatheringService.gatherMax();
+    this.dataGatheringService.gatherMax().catch((error) => {
+      this.logger.error('Could not gather max market data', error.stack);
+    });
   }
 
   @HasPermission(permissions.accessAdminControl)
@@ -176,11 +180,18 @@ export class AdminController {
       date = startDate;
     }
 
-    this.dataGatheringService.gatherSymbol({
-      dataSource,
-      date,
-      symbol
-    });
+    this.dataGatheringService
+      .gatherSymbol({
+        dataSource,
+        date,
+        symbol
+      })
+      .catch((error) => {
+        this.logger.error(
+          `Could not gather market data for ${symbol} (${dataSource})`,
+          error.stack
+        );
+      });
 
     return;
   }
