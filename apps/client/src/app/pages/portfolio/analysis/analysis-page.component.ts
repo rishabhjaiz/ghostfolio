@@ -219,7 +219,7 @@ export class GfAnalysisPageComponent implements OnInit {
           .onAction()
           .pipe(takeUntilDestroyed(this.destroyRef))
           .subscribe(() => {
-            window.open('https://duck.ai', '_blank');
+            window.open('https://duck.ai', '_blank', 'noopener');
           });
 
         this.actionsMenuButton().closeMenu();
