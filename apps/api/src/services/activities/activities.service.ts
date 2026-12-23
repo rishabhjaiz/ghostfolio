@@ -48,7 +48,7 @@ import {
 } from '@ghostfolio/common/interfaces';
 import { OrderWithAccount } from '@ghostfolio/common/types';
 
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
   AssetClass,
@@ -66,6 +66,8 @@ import { randomUUID } from 'node:crypto';
 
 @Injectable()
 export class ActivitiesService {
+  private readonly logger = new Logger(ActivitiesService.name);
+
   public constructor(
     private readonly accountBalanceService: AccountBalanceService,
     private readonly accountService: AccountService,
@@ -265,24 +267,30 @@ export class ActivitiesService {
     }
 
     if (connectOrCreateSymbolProfile.create.dataSource !== 'MANUAL') {
-      this.dataGatheringService.addJobToQueue({
-        data: {
-          dataSource: connectOrCreateSymbolProfile.create.dataSource,
-          symbol: connectOrCreateSymbolProfile.create.symbol
-        },
-        name: GATHER_ASSET_PROFILE_PROCESS_JOB_NAME,
-        opts: {
-          ...GATHER_ASSET_PROFILE_PROCESS_JOB_OPTIONS,
-          jobId: getAssetProfileIdentifier({
+      this.dataGatheringService
+        .addJobToQueue({
+          data: {
             dataSource: connectOrCreateSymbolProfile.create.dataSource,
             symbol: connectOrCreateSymbolProfile.create.symbol
-          }),
-          priority: DATA_GATHERING_QUEUE_PRIORITY_HIGH,
-          removeOnComplete: {
-            age: GATHER_ASSET_PROFILE_COOLDOWN_IN_MS / 1000
+          },
+          name: GATHER_ASSET_PROFILE_PROCESS_JOB_NAME,
+          opts: {
+            ...GATHER_ASSET_PROFILE_PROCESS_JOB_OPTIONS,
+            jobId: getAssetProfileIdentifier({
+              dataSource: connectOrCreateSymbolProfile.create.dataSource,
+              symbol: connectOrCreateSymbolProfile.create.symbol
+            }),
+            priority: DATA_GATHERING_QUEUE_PRIORITY_HIGH,
+            removeOnComplete: {
+              age: GATHER_ASSET_PROFILE_COOLDOWN_IN_MS / 1000
+            }
           }
-        }
-      });
+        })
+        ?.catch((error) => {
+          this.logger.error(
+            `Could not add the asset profile gathering job for ${connectOrCreateSymbolProfile.create.symbol} (${connectOrCreateSymbolProfile.create.dataSource}) to the queue: ${error?.message}`
+          );
+        });
     }
 
     if (!orderInput.comment) {
@@ -1021,17 +1029,23 @@ export class ActivitiesService {
         ) {
           // Gather symbol data of order in the background, if the date is not in
           // the future
-          this.dataGatheringService.gatherSymbols({
-            dataGatheringItems: [
-              {
-                dataSource:
-                  data.SymbolProfile.connect.dataSource_symbol.dataSource,
-                date: data.date as Date,
-                symbol: data.SymbolProfile.connect.dataSource_symbol.symbol
-              }
-            ],
-            priority: DATA_GATHERING_QUEUE_PRIORITY_HIGH
-          });
+          this.dataGatheringService
+            .gatherSymbols({
+              dataGatheringItems: [
+                {
+                  dataSource:
+                    data.SymbolProfile.connect.dataSource_symbol.dataSource,
+                  date: data.date as Date,
+                  symbol: data.SymbolProfile.connect.dataSource_symbol.symbol
+                }
+              ],
+              priority: DATA_GATHERING_QUEUE_PRIORITY_HIGH
+            })
+            ?.catch((error) => {
+              this.logger.error(
+                `Could not gather the historical market data for ${data.SymbolProfile?.connect?.dataSource_symbol?.symbol} (${data.SymbolProfile?.connect?.dataSource_symbol?.dataSource}): ${error?.message}`
+              );
+            });
         }
       }
     }
