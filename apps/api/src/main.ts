@@ -240,4 +240,7 @@ function logLogo() {
   logger.log('');
 }
 
-bootstrap();
+bootstrap().catch((error: unknown) => {
+  console.error(error);
+  process.exit(1);
+});
