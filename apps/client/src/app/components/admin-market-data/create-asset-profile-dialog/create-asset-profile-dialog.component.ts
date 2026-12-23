@@ -130,7 +130,7 @@ export class GfCreateAssetProfileDialogComponent implements OnInit {
 
       const currencies = Array.from(
         new Set([...this.customCurrencies, currency])
-      ).sort();
+      ).sort((a, b) => (a ?? '').localeCompare(b ?? ''));
 
       this.isSubmitting.set(true);
 
