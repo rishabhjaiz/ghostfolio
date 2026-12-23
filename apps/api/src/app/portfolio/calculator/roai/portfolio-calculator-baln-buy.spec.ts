@@ -1,89 +1,27 @@
-import {
-  createPortfolioCalculatorFactory,
-  loadActivitiesFromExportFile,
-  userDummyData
-} from '@ghostfolio/api/app/portfolio/calculator/portfolio-calculator-test-utils';
-import { PortfolioCalculatorFactory } from '@ghostfolio/api/app/portfolio/calculator/portfolio-calculator.factory';
-import { CurrentRateServiceMock } from '@ghostfolio/api/app/portfolio/current-rate.service.mock';
-import { parseRequiredDate } from '@ghostfolio/api/helper/date.test-utils';
-import { PortfolioSnapshotServiceMock } from '@ghostfolio/api/services/queues/portfolio-snapshot/portfolio-snapshot.service.mock';
-import { RedisCacheServiceMock } from '@ghostfolio/api/services/redis-cache/redis-cache.service.mock';
+import { calculatePortfolio } from '@ghostfolio/api/app/portfolio/calculator/portfolio-calculator-test-setup';
 import { PerformanceCalculationType } from '@ghostfolio/common/types/performance-calculation-type.type';
 
 import { Big } from 'big.js';
 
-jest.mock('@ghostfolio/api/app/portfolio/current-rate.service', () => {
-  return {
-    CurrentRateService: jest.fn().mockImplementation(() => {
-      return CurrentRateServiceMock;
-    })
-  };
-});
-
-jest.mock(
-  '@ghostfolio/api/services/queues/portfolio-snapshot/portfolio-snapshot.service',
-  () => {
-    return {
-      PortfolioSnapshotService: jest.fn().mockImplementation(() => {
-        return PortfolioSnapshotServiceMock;
-      })
-    };
-  }
-);
-
-jest.mock('@ghostfolio/api/services/redis-cache/redis-cache.service', () => {
-  return {
-    RedisCacheService: jest.fn().mockImplementation(() => {
-      return RedisCacheServiceMock;
-    })
-  };
-});
-
 describe('PortfolioCalculator', () => {
-  let portfolioCalculatorFactory: PortfolioCalculatorFactory;
-
-  beforeEach(() => {
-    PortfolioSnapshotServiceMock.reset();
-    RedisCacheServiceMock.reset();
-
-    portfolioCalculatorFactory = createPortfolioCalculatorFactory();
-  });
-
   describe('get current positions', () => {
     it('with BALN.SW buy', async () => {
-      jest
-        .useFakeTimers()
-        .setSystemTime(parseRequiredDate('2021-12-18').getTime());
-
-      const { activities, userCurrency } =
-        loadActivitiesFromExportFile('baln-buy.json');
-
-      const portfolioCalculator = portfolioCalculatorFactory.createCalculator({
-        activities,
+      const {
+        investments,
+        investmentsByMonth,
+        investmentsByYear,
+        portfolioSnapshot
+      } = await calculatePortfolio({
         calculationType: PerformanceCalculationType.ROAI,
-        currency: userCurrency,
-        userId: userDummyData.id
+        date: '2021-12-18',
+        portfolio: 'baln-buy.json'
       });
-
-      const portfolioSnapshot = await portfolioCalculator.computeSnapshot();
 
       const historicalDataDates = portfolioSnapshot.historicalData.map(
         ({ date }) => {
           return date;
         }
       );
-
-      const investments = portfolioCalculator.getInvestments();
-
-      const investmentsByMonth = portfolioCalculator.getInvestmentsByGroup({
-        data: portfolioSnapshot.historicalData,
-        groupBy: 'month'
-      });
-
-      const investmentsByYear = portfolioCalculator.getInvestmentsByGroup({
-        data: portfolioSnapshot.historicalData,
-        groupBy: 'year'
-      });
 
       expect(portfolioSnapshot).toMatchObject({
         currentValueInBaseCurrency: new Big('297.8'),
@@ -169,79 +107,33 @@ describe('PortfolioCalculator', () => {
     });
 
     it('with BALN.SW buy (with unit price lower than closing price)', async () => {
-      jest
-        .useFakeTimers()
-        .setSystemTime(parseRequiredDate('2021-12-18').getTime());
-
-      const { activities, userCurrency } = loadActivitiesFromExportFile(
-        'baln-buy-with-unit-price-lower-than-closing-price.json'
-      );
-
-      const portfolioCalculator = portfolioCalculatorFactory.createCalculator({
-        activities,
-        calculationType: PerformanceCalculationType.ROAI,
-        currency: userCurrency,
-        userId: userDummyData.id
+      const snapshotOnBuyDate = await getHistoricalDataItem({
+        calculatedOn: '2021-12-18',
+        date: '2021-11-30',
+        fileName: 'baln-buy-with-unit-price-lower-than-closing-price.json'
       });
-
-      const portfolioSnapshot = await portfolioCalculator.computeSnapshot();
-      const snapshotOnBuyDate = portfolioSnapshot.historicalData.find(
-        ({ date }) => {
-          return date === '2021-11-30';
-        }
-      );
 
       // Closing price on 2021-11-30: 136.6
       expect(snapshotOnBuyDate?.netPerformanceWithCurrencyEffect).toEqual(1.65); // 2 * (136.6 - 135.0) - 1.55 = 1.65
     });
 
     it('with BALN.SW buy (with unit price lower than closing price), calculated on buy date', async () => {
-      jest
-        .useFakeTimers()
-        .setSystemTime(parseRequiredDate('2021-11-30').getTime());
-
-      const { activities, userCurrency } = loadActivitiesFromExportFile(
-        'baln-buy-with-unit-price-lower-than-closing-price.json'
-      );
-
-      const portfolioCalculator = portfolioCalculatorFactory.createCalculator({
-        activities,
-        calculationType: PerformanceCalculationType.ROAI,
-        currency: userCurrency,
-        userId: userDummyData.id
+      const snapshotOnBuyDate = await getHistoricalDataItem({
+        calculatedOn: '2021-11-30',
+        date: '2021-11-30',
+        fileName: 'baln-buy-with-unit-price-lower-than-closing-price.json'
       });
-
-      const portfolioSnapshot = await portfolioCalculator.computeSnapshot();
-      const snapshotOnBuyDate = portfolioSnapshot.historicalData.find(
-        ({ date }) => {
-          return date === '2021-11-30';
-        }
-      );
 
       // Closing price on 2021-11-30: 136.6
       expect(snapshotOnBuyDate?.netPerformanceWithCurrencyEffect).toEqual(1.65); // 2 * (136.6 - 135.0) - 1.55 = 1.65
     });
 
     it('with BALN.SW buy (on a date without historical market data)', async () => {
-      jest
-        .useFakeTimers()
-        .setSystemTime(parseRequiredDate('2021-12-18').getTime());
-
-      const { activities, userCurrency } =
-        loadActivitiesFromExportFile('baln-buy.json');
-
-      const portfolioCalculator = portfolioCalculatorFactory.createCalculator({
-        activities,
-        calculationType: PerformanceCalculationType.ROAI,
-        currency: userCurrency,
-        userId: userDummyData.id
+      const snapshotOnDateWithoutMarketData = await getHistoricalDataItem({
+        calculatedOn: '2021-12-18',
+        date: '2021-12-05',
+        fileName: 'baln-buy.json'
       });
-
-      const portfolioSnapshot = await portfolioCalculator.computeSnapshot();
-      const snapshotOnDateWithoutMarketData =
-        portfolioSnapshot.historicalData.find(({ date }) => {
-          return date === '2021-12-05';
-        });
 
       // No historical market data on 2021-12-05: carry forward the closing
       // price of 2021-11-30, which is the date of the activity
@@ -252,3 +144,23 @@ describe('PortfolioCalculator', () => {
     });
   });
 });
+
+async function getHistoricalDataItem({
+  calculatedOn,
+  date,
+  fileName
+}: {
+  calculatedOn: string;
+  date: string;
+  fileName: string;
+}) {
+  const { portfolioSnapshot } = await calculatePortfolio({
+    calculationType: PerformanceCalculationType.ROAI,
+    date: calculatedOn,
+    portfolio: fileName
+  });
+
+  return portfolioSnapshot.historicalData.find((item) => {
+    return item.date === date;
+  });
+}

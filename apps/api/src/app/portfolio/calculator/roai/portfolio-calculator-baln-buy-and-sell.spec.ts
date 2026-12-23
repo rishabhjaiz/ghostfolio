@@ -1,90 +1,28 @@
-import {
-  createPortfolioCalculatorFactory,
-  getPerformanceByDateRange,
-  loadActivitiesFromExportFile,
-  userDummyData
-} from '@ghostfolio/api/app/portfolio/calculator/portfolio-calculator-test-utils';
-import { PortfolioCalculatorFactory } from '@ghostfolio/api/app/portfolio/calculator/portfolio-calculator.factory';
-import { CurrentRateServiceMock } from '@ghostfolio/api/app/portfolio/current-rate.service.mock';
-import { parseRequiredDate } from '@ghostfolio/api/helper/date.test-utils';
-import { PortfolioSnapshotServiceMock } from '@ghostfolio/api/services/queues/portfolio-snapshot/portfolio-snapshot.service.mock';
-import { RedisCacheServiceMock } from '@ghostfolio/api/services/redis-cache/redis-cache.service.mock';
+import { calculatePortfolio } from '@ghostfolio/api/app/portfolio/calculator/portfolio-calculator-test-setup';
+import { getPerformanceByDateRange } from '@ghostfolio/api/app/portfolio/calculator/portfolio-calculator-test-utils';
 import { PerformanceCalculationType } from '@ghostfolio/common/types/performance-calculation-type.type';
 
 import { Big } from 'big.js';
 
-jest.mock('@ghostfolio/api/app/portfolio/current-rate.service', () => {
-  return {
-    CurrentRateService: jest.fn().mockImplementation(() => {
-      return CurrentRateServiceMock;
-    })
-  };
-});
-
-jest.mock(
-  '@ghostfolio/api/services/queues/portfolio-snapshot/portfolio-snapshot.service',
-  () => {
-    return {
-      PortfolioSnapshotService: jest.fn().mockImplementation(() => {
-        return PortfolioSnapshotServiceMock;
-      })
-    };
-  }
-);
-
-jest.mock('@ghostfolio/api/services/redis-cache/redis-cache.service', () => {
-  return {
-    RedisCacheService: jest.fn().mockImplementation(() => {
-      return RedisCacheServiceMock;
-    })
-  };
-});
-
 describe('PortfolioCalculator', () => {
-  let portfolioCalculatorFactory: PortfolioCalculatorFactory;
-
-  beforeEach(() => {
-    PortfolioSnapshotServiceMock.reset();
-    RedisCacheServiceMock.reset();
-
-    portfolioCalculatorFactory = createPortfolioCalculatorFactory();
-  });
-
   describe('get current positions', () => {
     it('with BALN.SW buy and sell', async () => {
-      jest
-        .useFakeTimers()
-        .setSystemTime(parseRequiredDate('2021-12-18').getTime());
-
-      const { activities, userCurrency } = loadActivitiesFromExportFile(
-        'baln-buy-and-sell.json'
-      );
-
-      const portfolioCalculator = portfolioCalculatorFactory.createCalculator({
-        activities,
+      const {
+        investments,
+        investmentsByMonth,
+        investmentsByYear,
+        portfolioCalculator,
+        portfolioSnapshot
+      } = await calculatePortfolio({
         calculationType: PerformanceCalculationType.ROAI,
-        currency: userCurrency,
-        usePortfolioSnapshotCache: false,
-        userId: userDummyData.id
+        date: '2021-12-18',
+        portfolio: 'baln-buy-and-sell.json',
+        usePortfolioSnapshotCache: false
       });
-
-      const portfolioSnapshot = await portfolioCalculator.computeSnapshot();
 
       const performanceByDateRange = await getPerformanceByDateRange({
         portfolioCalculator,
         dateRanges: ['1d', 'max', 'ytd']
-      });
-
-      const investments = portfolioCalculator.getInvestments();
-
-      const investmentsByMonth = portfolioCalculator.getInvestmentsByGroup({
-        data: portfolioSnapshot.historicalData,
-        groupBy: 'month'
-      });
-
-      const investmentsByYear = portfolioCalculator.getInvestmentsByGroup({
-        data: portfolioSnapshot.historicalData,
-        groupBy: 'year'
       });
 
       expect(portfolioSnapshot).toMatchObject({
