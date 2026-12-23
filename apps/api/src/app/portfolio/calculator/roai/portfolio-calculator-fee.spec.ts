@@ -52,7 +52,7 @@ describe('PortfolioCalculator', () => {
   });
 
   describe('compute portfolio snapshot', () => {
-    it.only('with fee activity', async () => {
+    it('with fee activity', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2021-12-18').getTime());

@@ -50,7 +50,7 @@ describe('PortfolioCalculator', () => {
   });
 
   describe('get current positions', () => {
-    it.only('with JNUG buy and sell', async () => {
+    it('with JNUG buy and sell', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2025-12-28').getTime());

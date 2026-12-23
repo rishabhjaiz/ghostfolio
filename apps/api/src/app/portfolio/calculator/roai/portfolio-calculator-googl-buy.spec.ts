@@ -64,7 +64,7 @@ describe('PortfolioCalculator', () => {
   });
 
   describe('get current positions', () => {
-    it.only('with GOOGL buy', async () => {
+    it('with GOOGL buy', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2023-07-10').getTime());

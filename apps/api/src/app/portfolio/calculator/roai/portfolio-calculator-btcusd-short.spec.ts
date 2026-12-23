@@ -50,7 +50,7 @@ describe('PortfolioCalculator', () => {
   });
 
   describe('get current positions', () => {
-    it.only('with BTCUSD short sell (in USD)', async () => {
+    it('with BTCUSD short sell (in USD)', async () => {
       jest
         .useFakeTimers()
         .setSystemTime(parseRequiredDate('2022-01-14').getTime());
