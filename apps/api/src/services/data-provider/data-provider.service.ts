@@ -219,7 +219,9 @@ export class DataProviderService implements OnModuleInit {
       dataSources.push('GHOSTFOLIO');
     }
 
-    return dataSources.sort();
+    return dataSources.sort((a, b) => {
+      return a.localeCompare(b);
+    });
   }
 
   public async validateActivities({
